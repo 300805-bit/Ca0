@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ca0Gambling — Plinko</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Ca0Gambling — Plinko</h1>
+    <p class="subtitle">In-game credits only. Cash out with: <code>/pay minjoondagreat &lt;amount&gt;</code></p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="balance">Balance: <span id="balance">0</span> credits</div>
+      <label>Stake: <input type="number" id="stake" value="1" min="1" /></label>
+      <button id="deposit">Deposit 100 credits</button>
+      <button id="play">Play Plinko</button>
+      <div class="odds">
+        Jackpot chance: <strong>0.10%</strong><br>
+        Jackpot payout: <strong id="jackpot-payout">1000</strong> credits (editable in script)
+      </div>
+    </section>
+
+    <section class="plinko-wrap">
+      <canvas id="plinko" width="460" height="520"></canvas>
+      <div class="slots" id="slots"></div>
+    </section>
+
+    <section class="history">
+      <h3>Recent plays</h3>
+      <ul id="history"></ul>
+    </section>
+
+    <section class="notes">
+      <h4>How it works</h4>
+      <ul>
+        <li>Each drop costs your selected stake in credits.</li>
+        <li>There is a 0.1% (0.001) chance to hit the jackpot on any play.</li>
+        <li>Other slots have varying multipliers. This is a local, in‑game credit system only.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>Created for Ca0Gambling. Do not use real money. For cashouts, run <code>/pay minjoondagreat &lt;amount&gt;</code> in Donut SMP.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
