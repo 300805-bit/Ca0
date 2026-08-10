@@ -1,0 +1,5 @@
+name: Ca0Plugin
+main: com.ca0.plugin.Ca0Plugin
+version: 0.1.0
+api-version: 1.20
+author: 300805-bit
