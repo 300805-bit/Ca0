@@ -1,0 +1,34 @@
+/* styles.css - Ca0 Game Center (simple clean UI) */
+:root{--bg:#04101b;--panel:#071726;--muted:#9fb2cc;--accent:#ffb86b;--card:#0b1b2a}
+*{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#eaf3fb}
+body{margin:0;background:linear-gradient(180deg,#03111a,#041424);min-height:100vh}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.brand{font-weight:800;color:var(--accent);font-size:18px}
+nav a{color:var(--muted);margin-left:12px;text-decoration:none}
+nav a.active{color:#fff}
+.wrap{display:grid;grid-template-columns:300px 1fr 320px;gap:16px;padding:18px;max-width:1200px;margin:20px auto}
+.panel{background:var(--panel);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.left .profile{display:flex;gap:12px;align-items:center}
+.avatar{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#0b2a3a,#123049);display:flex;align-items:center;justify-content:center;font-weight:700}
+.balance .amount{font-size:22px;margin-top:6px}
+.btn{padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+.btn.primary{background:var(--accent);color:#051017}
+.btn.secondary{background:#2b6b8a;color:#fff}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.session-helpers label{display:block;margin:10px 0}
+.note{color:var(--muted);font-size:13px;margin-top:8px}
+.board-wrap{display:flex;justify-content:center;margin-bottom:12px}
+canvas{border-radius:8px;border:2px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,#061423,#082034)}
+.controls{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.btn-row{display:flex;gap:8px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.slot{background:#061521;padding:8px 12px;border-radius:8px;color:var(--muted);min-width:80px;text-align:center}
+.slot.jack{background:linear-gradient(90deg,#ffefce,#ffd29b);color:#2b1600;font-weight:700}
+.jackpot .value{font-weight:800;font-size:20px;margin-top:6px}
+.history ul{list-style:none;padding:0;margin:0}
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(2,6,10,0.6);display:flex;align-items:center;justify-content:center}
+.modal.hidden{display:none}
+.modal-card{background:var(--card);padding:16px;border-radius:10px;width:420px;position:relative}
+.close{position:absolute;right:8px;top:8px;border:none;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+.gamelog{color:var(--muted);margin-top:10px}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr;}.board-wrap{order:2}}

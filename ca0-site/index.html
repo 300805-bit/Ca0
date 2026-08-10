@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ca0Gambling — Game Center</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Ca0Gambling</div>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../rewards.html">Rewards</a>
+      <a href="index.html" class="active">Game Center</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <aside class="panel left">
+      <div class="profile">
+        <div class="avatar">CG</div>
+        <div>
+          <div class="player-name" id="player-name">Guest</div>
+          <div class="player-id">ID: <span id="player-id">guest</span></div>
+        </div>
+      </div>
+
+      <div class="balance">
+        <div class="label">Balance</div>
+        <div class="amount"><span id="balance">0</span> credits</div>
+        <div class="actions">
+          <button id="deposit" class="btn primary">Deposit</button>
+          <button id="withdraw" class="btn ghost">Withdraw</button>
+        </div>
+      </div>
+
+      <div class="session-helpers">
+        <label>Game mode
+          <select id="game-mode">
+            <option value="plinko">Plinko</option>
+            <option value="chickencross">Chicken Cross</option>
+          </select>
+        </label>
+
+        <label>Stake per round
+          <input id="stake" type="number" min="1" value="1">
+        </label>
+
+        <button id="start-session" class="btn secondary">Start 3-Round Session</button>
+        <div class="note">Rounds 1–2: guaranteed return of stake. Round 3: 0.1% jackpot chance. Withdraw only allowed after a full session.</div>
+      </div>
+
+      <div class="history">
+        <h4>Recent plays</h4>
+        <ul id="history"></ul>
+      </div>
+    </aside>
+
+    <section class="panel center">
+      <h2 id="center-title">Game Center</h2>
+
+      <div class="board-wrap">
+        <canvas id="board" width="680" height="520"></canvas>
+      </div>
+
+      <div class="controls">
+        <div>Rounds completed: <span id="round-count">0</span>/3</div>
+        <div class="btn-row">
+          <button id="play-round" class="btn primary" disabled>Play Next Round</button>
+          <button id="reset-session" class="btn ghost">Reset Session</button>
+        </div>
+      </div>
+
+      <div class="log" id="gamelog"></div>
+    </section>
+
+    <aside class="panel right">
+      <div class="jackpot">
+        <h4>Jackpot</h4>
+        <div class="value" id="jackpot-value">1000</div>
+        <div class="chance">Chance (Round 3): 0.10%</div>
+      </div>
+
+      <div class="slots" id="slots"></div>
+
+      <div class="instructions">
+        <h4>Cash in / out</h4>
+        <p>To cash in or out in Donut SMP, use the command:</p>
+        <pre class="command">/pay minjoondagreat &lt;amount&gt;</pre>
+        <p>When plugin is installed the transfer will be automatic. Until then use the manual confirm buttons on this site.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="modal-close" class="close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
