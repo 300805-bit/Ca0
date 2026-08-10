@@ -8,25 +8,45 @@
 </head>
 <body>
   <header>
-    <h1>Ca0Gambling — Plinko</h1>
+    <h1>Ca0Gambling — Game Center</h1>
     <p class="subtitle">In-game credits only. Cash out with: <code>/pay minjoondagreat &lt;amount&gt;</code></p>
   </header>
 
   <main>
     <section class="controls">
       <div class="balance">Balance: <span id="balance">0</span> credits</div>
+
+      <label>Game mode:
+        <select id="game-mode">
+          <option value="plinko">Plinko</option>
+          <option value="chickencross">Chicken Cross</option>
+        </select>
+      </label>
+
       <label>Stake: <input type="number" id="stake" value="1" min="1" /></label>
-      <button id="deposit">Deposit 100 credits</button>
-      <button id="play">Play Plinko</button>
+
+      <div class="session-info">
+        <button id="deposit">Deposit 100 credits</button>
+        <button id="start-session">Start 3-Round Session</button>
+        <div class="rounds">Rounds completed: <span id="round-count">0</span>/3</div>
+      </div>
+
       <div class="odds">
-        Jackpot chance: <strong>0.10%</strong><br>
+        Jackpot chance on Round 3: <strong>0.10%</strong><br>
         Jackpot payout: <strong id="jackpot-payout">1000</strong> credits (editable in script)
       </div>
+
+      <div class="session-note" id="session-note">You must cash in (use Deposit) before starting a session. Cashouts are only allowed after completing Round 3.</div>
     </section>
 
     <section class="plinko-wrap">
       <canvas id="plinko" width="460" height="520"></canvas>
       <div class="slots" id="slots"></div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+        <button id="play-round" disabled>Play Next Round</button>
+        <button id="reset-session">Reset Session</button>
+      </div>
     </section>
 
     <section class="history">
@@ -35,11 +55,13 @@
     </section>
 
     <section class="notes">
-      <h4>How it works</h4>
+      <h4>How sessions work</h4>
       <ul>
-        <li>Each drop costs your selected stake in credits.</li>
-        <li>There is a 0.1% (0.001) chance to hit the jackpot on any play.</li>
-        <li>Other slots have varying multipliers. This is a local, in‑game credit system only.</li>
+        <li>Each 3-round session requires you to deposit (cash in) first.</li>
+        <li>Rounds 1 & 2: guaranteed win (100% payout >= stake).</li>
+        <li>Round 3: jackpot chance is 0.1% (0.001). Other slots are randomized.</li>
+        <li>Cashout (withdraw) is only permitted after completing Round 3 for a session.</li>
+        <li>You can set a custom stake per round. The stake is deducted at the start of each round.</li>
       </ul>
     </section>
   </main>

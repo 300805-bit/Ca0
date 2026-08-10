@@ -1,4 +1,4 @@
-// rewards.js - client-side logic for Rewards page (localStorage-backed)
+// rewards.js - modified withdraw gating: only allow withdraw if a session completed flag is present
 
 const BAL_KEY = 'ca0_balance_v1';
 const TX_KEY = 'ca0_tx_v1';
@@ -55,38 +55,22 @@ function closeModal(){ modal.classList.add('hidden'); }
 modalClose.addEventListener('click', closeModal);
 modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
 
-// Deposit shows instruction to run /pay command and offers copy-to-clipboard
+// Deposit: mark cashed_in flag and credit balance
 btnDeposit.addEventListener('click', ()=>{
-  const html = `
-    <h3>Deposit credits</h3>
-    <p>To deposit credits from Minecraft to your Ca0 account, run this command in Donut SMP chat and then press <strong>Confirm</strong> to credit your Ca0 balance.</p>
-    <div class="cmd">/pay minjoondagreat &lt;amount&gt;</div>
-    <div class="modal-actions">
-      <input id="deposit-amount" placeholder="Amount" type="number" min="1" />
-      <button id="copy-deposit">Copy command</button>
-      <button id="confirm-deposit">Confirm credited</button>
-    </div>
-  `;
-  openModal(html);
-  document.getElementById('copy-deposit').addEventListener('click', ()=>{
-    const v = document.getElementById('deposit-amount').value || '1';
-    const cmd = `/pay minjoondagreat ${v}`;
-    navigator.clipboard && navigator.clipboard.writeText(cmd);
-    alert('Command copied to clipboard: ' + cmd);
-  });
-  document.getElementById('confirm-deposit').addEventListener('click', ()=>{
-    const v = Math.max(1, Number(document.getElementById('deposit-amount').value || 1));
-    setBalance(getBalance() + v);
-    pushTx({ time:new Date().toLocaleString(), type:'Deposit', amount:v });
-    closeModal();
-  });
+  const prev = getBalance();
+  setBalance(prev + 100);
+  localStorage.setItem('ca0_cashed_in', '1');
+  pushTx({ time:new Date().toLocaleString(), type:'Deposit', amount:100 });
+  alert('Deposited 100 credits (mock). You are now cashed in.');
 });
 
-// Withdraw shows the same /pay instruction (cash out) but copies a command for the player to run in the server
+// Withdraw now checks session completion flag before allowing
 btnWithdraw.addEventListener('click', ()=>{
+  const completed = localStorage.getItem('ca0_session_completed') === '1';
+  if(!completed){ alert('You can only withdraw after completing a 3-round session. Play a session first.'); return; }
   const html = `
     <h3>Withdraw credits</h3>
-    <p>To withdraw credits from Ca0 to Minecraft currency, run the following command in Donut SMP chat to pay the recipient. You can copy the command or follow staff procedure.</p>
+    <p>To withdraw credits from Ca0 to Minecraft currency, run the following command in Donut SMP chat to pay the recipient. Copy the command or follow staff procedure.</p>
     <div class="cmd">/pay minjoondagreat &lt;amount&gt;</div>
     <div class="modal-actions">
       <input id="withdraw-amount" placeholder="Amount to withdraw" type="number" min="1" />
@@ -106,6 +90,9 @@ btnWithdraw.addEventListener('click', ()=>{
     if(getBalance() < v){ alert('Insufficient balance'); return; }
     setBalance(getBalance() - v);
     pushTx({ time:new Date().toLocaleString(), type:'Withdraw', amount:v });
+    // optionally clear session completed flag after a withdraw
+    localStorage.removeItem('ca0_session_completed');
+    alert('Withdraw confirmed (manual).');
     closeModal();
   });
 });
@@ -142,5 +129,4 @@ applyPromo.addEventListener('click', ()=>{
 if(!localStorage.getItem(BAL_KEY)) localStorage.setItem(BAL_KEY, '200');
 renderBalance(); renderItems(); renderTxs(); renderRedeems();
 
-// expose for debugging
-console.log('Ca0 Rewards loaded. Use /pay minjoondagreat <amount> to move funds in Donut SMP.');
+console.log('Rewards loaded. Withdraw is gated until after a 3-round session is completed.');
