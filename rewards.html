@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ca0Gambling — Rewards</title>
+  <link rel="stylesheet" href="rewards.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Ca0Gambling</div>
+    <nav class="top-nav">
+      <a href="/Ca0/">Home</a>
+      <a href="/Ca0/plinko">Plinko</a>
+      <a href="/Ca0/rewards.html" class="active">Rewards</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <aside class="panel account">
+      <div class="profile">
+        <div class="avatar">CG</div>
+        <div class="meta">
+          <div class="name">Player</div>
+          <div class="id">ID: <span id="player-id">guest</span></div>
+        </div>
+      </div>
+
+      <div class="balance-block">
+        <div class="label">Credits</div>
+        <div class="balance"><span id="rewards-balance">0</span> <small>credits</small></div>
+        <div class="actions">
+          <button id="btn-deposit" class="btn">Deposit</button>
+          <button id="btn-withdraw" class="btn ghost">Withdraw</button>
+        </div>
+      </div>
+
+      <div class="vip-block">
+        <div class="vip-title">VIP Tier</div>
+        <div class="vip-tier" id="vip-tier">Bronze</div>
+        <div class="vip-progress"><div id="vip-fill" style="width:22%"></div></div>
+      </div>
+
+      <div class="promo">
+        <label>Promo code</label>
+        <input id="promo-code" placeholder="Enter code" />
+        <button id="apply-promo">Apply</button>
+      </div>
+
+      <div class="notes">
+        Cash in / out uses the Donut SMP in-game transfer command: <code>/pay minjoondagreat &lt;amount&gt;</code>
+      </div>
+    </aside>
+
+    <section class="panel catalog">
+      <header class="catalog-header">
+        <h1>Rewards Catalog</h1>
+        <p>Spend your Ca0 credits on cosmetics, VIP time, lootboxes and more. All redemptions are applied to your Ca0 account; follow the cashout instructions to convert to Minecraft currency.</p>
+      </header>
+
+      <div class="items-grid" id="items-grid">
+        <!-- items injected by JS -->
+      </div>
+
+    </section>
+
+    <aside class="panel history">
+      <h3>Redemption history</h3>
+      <ul id="redeem-history"></ul>
+
+      <h3>Recent transactions</h3>
+      <ul id="tx-history"></ul>
+    </aside>
+  </main>
+
+  <!-- Modals -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" id="modal-close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <template id="item-tpl">
+    <div class="card item">
+      <div class="item-media"></div>
+      <div class="item-body">
+        <div class="title"></div>
+        <div class="desc"></div>
+      </div>
+      <div class="item-foot">
+        <div class="cost"><strong class="price">0</strong> <small>credits</small></div>
+        <button class="btn redeem">Redeem</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="rewards.js"></script>
+</body>
+</html>

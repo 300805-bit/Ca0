@@ -1,0 +1,42 @@
+/* rewards.css - original styles for Ca0 Rewards page */
+:root{--bg:#061123;--panel:#071726;--muted:#9fb2cc;--accent:#ffb86b;--card:#0b1b2a;--glass:rgba(255,255,255,0.03);--success:#97e6a9}
+*{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e9f3fb}
+body{margin:0;background:linear-gradient(180deg,#04101b 0%, #071827 100%);min-height:100vh}
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.brand{font-weight:700;font-size:18px;color:var(--accent)}
+.top-nav a{color:var(--muted);margin-left:14px;text-decoration:none}
+.top-nav a.active{color:var(--white)}
+.container{display:grid;grid-template-columns:300px 1fr 320px;gap:16px;padding:20px;max-width:1200px;margin:0 auto}
+.panel{background:var(--panel);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.account .profile{display:flex;gap:12px;align-items:center}
+.avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#0b2a3a,#123049);display:flex;align-items:center;justify-content:center;font-weight:700}
+.meta .name{font-size:16px;font-weight:600}
+.balance-block{margin-top:18px}
+.balance-block .label{color:var(--muted);font-size:13px}
+.balance{font-size:22px;margin-top:6px}
+.actions{margin-top:10px}
+.btn{background:var(--accent);border:none;padding:8px 10px;border-radius:8px;color:#041021;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.vip-block{margin-top:14px}
+.vip-title{color:var(--muted);font-size:13px}
+.vip-tier{font-weight:700;margin:6px 0}
+.vip-progress{height:8px;background:var(--glass);border-radius:6px;overflow:hidden}
+.vip-progress > div{height:100%;background:linear-gradient(90deg,#ffd29b,#ffb86b)}
+.promo{margin-top:14px}
+.promo input{width:100%;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--white)}
+.notes{margin-top:12px;color:var(--muted);font-size:13px}
+.catalog-header h1{margin:0;font-size:20px}
+.items-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.card.item{display:flex;flex-direction:column;padding:10px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+.item-media{height:86px;background:linear-gradient(135deg,#0b2a3a,#082b44);border-radius:6px;margin-bottom:10px}
+.item-body .title{font-weight:700}
+.item-body .desc{color:var(--muted);font-size:13px;margin-top:6px}
+.item-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.history ul{list-style:none;padding:0;margin:0}
+.history li{padding:8px 6px;border-bottom:1px dashed rgba(255,255,255,0.03);font-size:13px}
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(2,6,10,0.6);display:flex;align-items:center;justify-content:center}
+.modal.hidden{display:none}
+.modal-card{background:var(--card);padding:16px;border-radius:10px;width:420px;position:relative}
+.modal .close{position:absolute;right:8px;top:8px;border:none;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+.footer{padding:20px;text-align:center;color:var(--muted)}
+@media(max-width:1000px){.container{grid-template-columns:1fr;}.items-grid{grid-template-columns:1fr}}
